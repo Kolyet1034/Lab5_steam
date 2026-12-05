@@ -1,0 +1,7 @@
+1|Counter-Strike 2|Valve|Шутер|0.00|812.5
+2|Dota 2|Valve|MOBA|0.00|1450.0
+3|The Witcher 3: Wild Hunt|CD Projekt RED|RPG|1299.00|186.0
+4|Cyberpunk 2077|CD Projekt RED|RPG|1999.00|74.5
+5|Stardew Valley|ConcernedApe|Симулятор|499.00|93.0
+6|Portal 2|Valve|Головоломка|599.00|21.0
+7|Hades|Supergiant Games|Roguelike|849.00|58.5
