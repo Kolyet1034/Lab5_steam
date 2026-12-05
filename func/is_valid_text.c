@@ -1,7 +1,7 @@
 #include <string.h>
 #include "function.h"
 
-// логика: строка не пустая и не содержит '|' (это разделитель полей в файле) и переводов строки
+
 int is_valid_text(const char *str) {
     int len = strlen(str);
 

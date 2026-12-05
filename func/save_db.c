@@ -2,14 +2,14 @@
 #include "function.h"
 
 int save_db(GameList *list, const char *filename) {
-    FILE *file = fopen(filename, "w"); // режим записи: старый файл стирается
+    FILE *file = fopen(filename, "w"); 
     if (file == NULL) {
         printf("Не удалось открыть файл для записи.\n");
         return -1;
     }
 
     Game *current = list->first;
-    while (current != NULL) { // циклом записываем все игры
+    while (current != NULL) { 
         fprintf(file, "%d|%s|%s|%s|%.2f|%.1f\n",
                 current->id,
                 current->title,
@@ -20,6 +20,6 @@ int save_db(GameList *list, const char *filename) {
         current = current->next;
     }
 
-    fclose(file); // без закрытия данные могут не попасть на диск
+    fclose(file); 
     return 0;
 }

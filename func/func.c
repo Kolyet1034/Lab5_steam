@@ -3,13 +3,13 @@
 #include <string.h>
 #include "function.h"
 
-// защита от зацикливания: чтобы буквы не ломали меню
+
 void clear_buffer(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
-// чтение строки с пробелами (названия игр бывают из нескольких слов)
+
 void read_line(char *buf, int size) {
     if (fgets(buf, size, stdin) == NULL) {
         buf[0] = '\0';
@@ -18,7 +18,7 @@ void read_line(char *buf, int size) {
     buf[strcspn(buf, "\n")] = '\0'; // убираем перевод строки
 }
 
-// добавление новой игры в конец списка
+
 void append_game(GameList *list, int id, const char *title, const char *developer, const char *genre, float price, float hours) {
     Game *node = (Game *)calloc(1, sizeof(Game)); // создание узла
     if (node == NULL) {
@@ -34,11 +34,11 @@ void append_game(GameList *list, int id, const char *title, const char *develope
     node->hours = hours;
     node->next = NULL;
 
-    if (list->first == NULL) { // список пуст: игра и первая, и последняя
+    if (list->first == NULL) { 
         list->first = node;
         list->last = node;
     } else {
-        list->last->next = node; // привязываем за последним и сдвигаем указатель конца
+        list->last->next = node; 
         list->last = node;
     }
     list->n++;
@@ -62,18 +62,18 @@ int del_game_by_id(GameList *list, int id) {
         return 0;
     }
 
-    if (list->first->id == id) { // удаляется первый элемент: сдвигаем начало
+    if (list->first->id == id) { 
         Game *temp = list->first;
         list->first = temp->next;
         if (list->first == NULL) {
-            list->last = NULL; // был единственный
+            list->last = NULL; 
         }
         list->n--;
         free(temp);
         return 1;
     }
 
-    Game *prev = list->first; // ищем элемент перед удаляемым
+    Game *prev = list->first; 
     while (prev->next && prev->next->id != id) {
         prev = prev->next;
     }
@@ -82,9 +82,9 @@ int del_game_by_id(GameList *list, int id) {
         return 0;
     }
 
-    Game *current = prev->next;   // то, что удаляется
-    prev->next = current->next;   // обходим удаляемый узел
-    if (current == list->last) {  // удалили последний: сдвигаем хвост
+    Game *current = prev->next;   
+    prev->next = current->next;   
+    if (current == list->last) {  
         list->last = prev;
     }
     list->n--;
@@ -96,7 +96,7 @@ int del_game_by_id(GameList *list, int id) {
 void free_list(GameList *list) {
     Game *current = list->first;
     while (current != NULL) {
-        Game *next = current->next; // запоминаем адрес до удаления
+        Game *next = current->next; 
         free(current);
         current = next;
     }
@@ -122,10 +122,10 @@ void print_games(GameList *list) {
     }
 }
 
-// можно воспользоваться * то есть отключить поиск по названию/жанру
+
 void search_games(GameList *list) {
     char title[MAX_STR], genre[MAX_STR];
-    int found = 0; // флаг: 0 - совпадений нет, 1 - найдено хотя бы одно
+    int found = 0; 
 
     printf("Название (или *): ");
     read_line(title, MAX_STR);
@@ -138,7 +138,7 @@ void search_games(GameList *list) {
         int ok_t = (strcmp(title, "*") == 0) || (strstr(current->title, title) != NULL);
         int ok_g = (strcmp(genre, "*") == 0) || (strstr(current->genre, genre) != NULL);
 
-        if (ok_t && ok_g) { // совпали оба параметра - выводим
+        if (ok_t && ok_g) { 
             print_game(current);
             found = 1;
         }
@@ -180,18 +180,18 @@ void add_game_ui(GameList *list, const char *filename) {
     }
     clear_buffer();
 
-    int new_id = 1; // новый ID = максимальный + 1
+    int new_id = 1; 
     for (Game *c = list->first; c; c = c->next) {
         if (c->id >= new_id) {
             new_id = c->id + 1;
         }
     }
     append_game(list, new_id, title, developer, genre, price, hours);
-    save_db(list, filename); // сохранение в файл
+    save_db(list, filename); 
     printf("Игра добавлена (ID: %d).\n", new_id);
 }
 
-// удаление игры, защита от некорректного ввода
+
 void delete_game_ui(GameList *list, const char *filename) {
     int id;
     printf("Введите ID для удаления: ");
@@ -210,7 +210,7 @@ void delete_game_ui(GameList *list, const char *filename) {
     }
 }
 
-// редактирование игры
+
 void edit_game_ui(GameList *list, const char *filename) {
     int id;
     printf("Введите ID для редактирования: ");
@@ -270,7 +270,6 @@ void func(GameList *list, const char *filename) {
     int choice = -1;
 
     do {
-        // реализация интерфейса
         printf("\n--- БИБЛИОТЕКА STEAM (всего игр: %d) ---\n", list->n);
         printf("1. Показать все игры\n");
         printf("2. Поиск (по названию и жанру)\n");
@@ -280,7 +279,7 @@ void func(GameList *list, const char *filename) {
         printf("0. Выход\n");
         printf("Выбор: ");
 
-        if (scanf("%d", &choice) != 1) { // чистка буфера при вводе букв
+        if (scanf("%d", &choice) != 1) { 
             clear_buffer();
             choice = -1;
         } else {
@@ -289,7 +288,7 @@ void func(GameList *list, const char *filename) {
 
         switch (choice) {
             case 0:
-                save_db(list, filename); // финальное сохранение перед выходом
+                save_db(list, filename); 
                 printf("Выход...\n");
                 break;
             case 1: print_games(list); break;
