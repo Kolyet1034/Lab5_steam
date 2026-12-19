@@ -6,7 +6,7 @@ int main() {
     GameList db = { NULL, NULL, 0 }; 
     char filename[256];              
 
-    printf("Введите имя файла базы (например, base.txt): ");
+    printf("Введите имя файла базы данных:");
     if (scanf("%255s", filename) != 1) { 
         return 1;
     }

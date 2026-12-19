@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -I.
 TARGET = program
-SRC = main.c rln/is_valid_text.c rln/load_db.c rln/save_db.c rln/func.c
+SRC = main.c func/is_valid_text.c func/load_db.c func/save_db.c func/func.c
 OBJ = $(SRC:.c=.o)
 
 
